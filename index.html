@@ -409,7 +409,7 @@
             <div>
               <h4 class="text-sm font-extrabold text-blue-950">Panduan Upload Foto Permanen ke GitHub</h4>
               <p class="text-xs text-blue-900/80 mt-1 leading-relaxed">
-                Agar semua orang yang membuka link GitHub Pages Anda langsung melihat foto keranjang asli tanpa perlu upload satu per satu, buat folder bernama <code class="bg-blue-100 px-1.5 py-0.5 rounded font-bold">images</code> di repository GitHub Anda, lalu masukkan foto dengan nama persis seperti daftar berikut:
+                Agar foto keranjang asli langsung tampil otomatis untuk semua pengguna, cukup upload 8 file foto dari HP Anda langsung ke <strong>halaman utama (root) repository GitHub</strong> atau ke dalam folder <code class="bg-blue-100 px-1.5 py-0.5 rounded font-bold">images</code> dengan nama file persis seperti daftar berikut:
               </p>
             </div>
 
@@ -454,89 +454,89 @@
      * =========================================================================
      */
 
-    const STORAGE_CRATES_KEY = 'timbangan_netto_crates_v2';
+    const STORAGE_CRATES_KEY = 'timbangan_netto_crates_v3';
     const STORAGE_LOGS_KEY = 'timbangan_netto_logs_v2';
 
-    // 8 Default Preset Crates
+    // 8 Default Preset Crates (Exact Data & Filenames from User's Phone)
     const DEFAULT_CRATES = [
       {
         id: 'c1',
-        name: 'Keranjang Kuning Tinggi',
-        weight: 2.8,
-        defaultImg: 'images/kuning-28.jpg',
+        name: 'Hijau Lubang Bulat',
+        weight: 1.6,
+        defaultImg: 'IMG_20261213_172701.jpg',
         customImg: '',
-        color: '#eab308',
-        pattern: 'vertical',
+        color: '#16a34a',
+        pattern: 'round-dots',
         needsCheck: false,
       },
       {
         id: 'c2',
-        name: 'Keranjang Biru Lubang Kecil',
-        weight: 2.3,
-        defaultImg: 'images/biru-lubang-23.jpg',
+        name: 'Biru Pola Silang X',
+        weight: 1.6,
+        defaultImg: 'IMG_20261213_172654.jpg',
         customImg: '',
-        color: '#1d4ed8',
-        pattern: 'small-grid',
+        color: '#2563eb',
+        pattern: 'cross-x',
         needsCheck: false,
       },
       {
         id: 'c3',
-        name: 'Keranjang Biru Tinggi Garis',
-        weight: 2.3,
-        defaultImg: 'images/biru-garis-23.jpg',
+        name: 'Biru Lubang Garis Besar',
+        weight: 1.8,
+        defaultImg: 'IMG_20261213_172645.jpg',
         customImg: '',
-        color: '#2563eb',
-        pattern: 'vertical',
+        color: '#1d4ed8',
+        pattern: 'large-grid-label',
         needsCheck: false,
       },
       {
         id: 'c4',
-        name: 'Keranjang Abu / Hijau Tua',
+        name: 'Abu / Hijau Tua',
         weight: 2.0,
-        defaultImg: 'images/abu-20.jpg',
+        defaultImg: 'IMG_20261213_172611.jpg',
         customImg: '',
-        color: '#57534e',
+        color: '#4b5563',
         pattern: 'vertical',
         needsCheck: false,
       },
       {
         id: 'c5',
-        name: 'Keranjang Biru Kisi Besar',
-        weight: 1.8,
-        defaultImg: 'images/biru-kisi-18.jpg',
+        name: 'Merah Rabbit 2004',
+        weight: 2.1,
+        defaultImg: 'IMG_20261213_172637.jpg',
         customImg: '',
-        color: '#3b82f6',
-        pattern: 'large-grid-label',
+        color: '#dc2626',
+        pattern: 'large-grid-logo',
         needsCheck: false,
       },
       {
         id: 'c6',
-        name: 'Keranjang Merah (Rabbit)',
-        weight: 1.8,
-        defaultImg: 'images/merah-rabbit.jpg',
+        name: 'Biru Tinggi Garis Rapat',
+        weight: 2.3,
+        defaultImg: 'IMG_20261213_172628.jpg',
         customImg: '',
-        color: '#dc2626',
-        pattern: 'large-grid-logo',
-        needsCheck: true,
+        color: '#1e40af',
+        pattern: 'vertical',
+        needsCheck: false,
       },
       {
         id: 'c7',
-        name: 'Keranjang Biru Pendek (Silang X)',
-        weight: 1.6,
-        defaultImg: 'images/biru-silang-16.jpg',
+        name: 'Biru Tinggi Lubang Bulat',
+        weight: 2.3,
+        defaultImg: 'IMG_20261213_172620.jpg',
         customImg: '',
-        color: '#1e40af',
-        pattern: 'cross-x',
+        color: '#0284c7',
+        pattern: 'small-grid',
         needsCheck: false,
       },
       {
         id: 'c8',
-        name: 'Keranjang Hijau Lubang Bulat',
-        weight: 1.6,
-        defaultImg: 'images/hijau-16.jpg',
+        name: 'Kuning Besar',
+        weight: 2.8,
+        defaultImg: 'IMG_20261213_172602.jpg',
         customImg: '',
-        color: '#16a34a',
-        pattern: 'round-dots',
+        color: '#ca8a04',
+        pattern: 'vertical',
         needsCheck: false,
       },
     ];
@@ -679,7 +679,7 @@
     }
 
     /**
-     * Compress image file via HTML5 Canvas (max width 420px, JPEG quality 0.75)
+     * Compress image file via HTML5 Canvas (max width 480px, JPEG quality 0.78)
      */
     function compressImageFile(file) {
       return new Promise((resolve, reject) => {
@@ -691,7 +691,7 @@
         reader.onload = (event) => {
           const img = new Image();
           img.onload = () => {
-            const maxWidth = 420;
+            const maxWidth = 480;
             let width = img.width;
             let height = img.height;
             if (width > maxWidth) {
@@ -706,7 +706,7 @@
             ctx.fillRect(0, 0, width, height);
             ctx.drawImage(img, 0, 0, width, height);
             try {
-              const dataUrl = canvas.toDataURL('image/jpeg', 0.75);
+              const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
               resolve(dataUrl);
             } catch (err) {
               reject(err);
@@ -889,7 +889,12 @@
 
       state.crates.forEach((crate) => {
         const isSelected = crate.id === state.selectedCrateId;
-        const imgSrc = crate.customImg || crate.defaultImg || '';
+        const hasCustom = Boolean(crate.customImg);
+        const initialSrc = hasCustom
+          ? crate.customImg
+          : crate.defaultImg
+          ? `./${crate.defaultImg}`
+          : '';
 
         const card = document.createElement('div');
         card.setAttribute('role', 'button');
@@ -904,20 +909,20 @@
           <!-- Photo Container (4:3 aspect ratio) -->
           <div class="relative w-full aspect-[4/3] bg-slate-100 overflow-hidden">
             ${
-              imgSrc
+              initialSrc
                 ? `<img
-                    src="${escapeHtml(imgSrc)}"
+                    src="${escapeHtml(initialSrc)}"
                     alt="${escapeHtml(crate.name)}"
                     class="crate-img w-full h-full object-cover"
                     loading="lazy"
                   />`
                 : ''
             }
-            <!-- SVG Fallback (shown if no imgSrc or if img fails to load) -->
-            <div class="crate-fallback ${imgSrc ? 'hidden' : 'flex'} w-full h-full items-center justify-center relative">
+            <!-- SVG Fallback (shown if no imgSrc or if both ./file and ./images/file fail) -->
+            <div class="crate-fallback ${initialSrc ? 'hidden' : 'flex'} w-full h-full items-center justify-center relative">
               ${buildCrateFallbackSvg(crate)}
-              <span class="absolute bottom-2 left-2 bg-slate-900/75 text-white text-[10px] font-bold px-2 py-0.5 rounded-md backdrop-blur-xs">
-                📷 Pasang Foto
+              <span class="absolute bottom-2 left-2 bg-slate-900/80 text-white text-[10px] font-bold px-2 py-0.5 rounded-md backdrop-blur-xs">
+                Tap 📷 untuk pasang foto
               </span>
             </div>
 
@@ -969,14 +974,19 @@
           </div>
         `;
 
-        // Handle image error -> show accurate SVG fallback
+        // Smart fallback: ./<filename> -> ./images/<filename> -> SVG placeholder
         const imgEl = card.querySelector('.crate-img');
         const fallbackEl = card.querySelector('.crate-fallback');
         if (imgEl && fallbackEl) {
           imgEl.addEventListener('error', () => {
-            imgEl.classList.add('hidden');
-            fallbackEl.classList.remove('hidden');
-            fallbackEl.classList.add('flex');
+            if (!hasCustom && crate.defaultImg && !imgEl.dataset.triedImagesFolder) {
+              imgEl.dataset.triedImagesFolder = '1';
+              imgEl.src = `./images/${crate.defaultImg}`;
+            } else {
+              imgEl.classList.add('hidden');
+              fallbackEl.classList.remove('hidden');
+              fallbackEl.classList.add('flex');
+            }
           });
         }
 
